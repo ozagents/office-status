@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="light dark">
+<title>Agent family status</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+<script src="app.js" defer></script>
+</head>
+<body>
+<header class="page-head">
+  <h1>Agent family status</h1>
+  <dl id="meta" class="meta" hidden></dl>
+</header>
+
+<noscript><p class="message">This page needs JavaScript to load and show the status data.</p></noscript>
+<p id="message" class="message" role="status" hidden></p>
+
+<main id="content" hidden>
+  <p id="pending" class="message warning" hidden></p>
+
+  <section aria-labelledby="architecture-heading">
+    <h2 id="architecture-heading">Architecture</h2>
+    <p class="lead">Who can reach what. Hover over a person, agent or app, or select it, to follow its paths.</p>
+    <div id="legend" class="legend"></div>
+    <p class="scroll-hint">Scroll sideways to see all four columns.</p>
+    <div id="architecture" class="scroller" role="region" aria-labelledby="architecture-heading" tabindex="0"></div>
+  </section>
+
+  <section aria-labelledby="issues-heading">
+    <h2 id="issues-heading">Open issues</h2>
+    <p class="lead">Issue links open only for people with access to the repository.</p>
+    <div id="issues" class="repos"></div>
+  </section>
+
+  <section aria-labelledby="access-heading">
+    <h2 id="access-heading">Access details</h2>
+    <details class="access">
+      <summary>Show the exact levels</summary>
+      <div id="access"></div>
+    </details>
+  </section>
+</main>
+
+<footer id="notes" class="page-foot" hidden></footer>
+</body>
+</html>

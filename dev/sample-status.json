@@ -1,0 +1,96 @@
+{
+  "schema": "office-status/status.v1",
+  "generated_at": "2026-12-19T06:30:00Z",
+  "policy": {"deployed_sha": "0123456789abcdef0123456789abcdef01234567", "deployed_at": "2026-12-17T15:05:00Z", "pending": true},
+  "google_apps": [
+    {"id": "gmail", "name": "Gmail"},
+    {"id": "google_calendar", "name": "Calendar"},
+    {"id": "google_drive", "name": "Drive"},
+    {"id": "google_sheets", "name": "Sheets"},
+    {"id": "google_docs", "name": "Docs"}
+  ],
+  "repos": [
+    {
+      "repository": "sample-org/harbor-desk", "name": "Harbor Desk", "role": "orchestrator", "agent": null,
+      "pushed_at": "2026-12-19T05:10:00Z", "error": null,
+      "issues": [
+        {"number": 42, "title": "Sample: add a weekly digest", "labels": ["enhancement"], "created_at": "2026-12-19T04:00:00Z", "url": "https://example.com/harbor-desk/issues/42"},
+        {"number": 37, "title": "Sample: markup like <b>bold</b> & \"quotes\" must show as plain text", "labels": ["enhancement", "documentation"], "created_at": "2026-12-11T09:00:00Z", "url": "https://example.com/harbor-desk/issues/37"},
+        {"number": 31, "title": null, "labels": ["bug"], "created_at": "2026-11-28T09:00:00Z", "url": "https://example.com/harbor-desk/issues/31"},
+        {"number": 8, "title": "Sample: an old idea without a label", "labels": [], "created_at": "2026-06-02T09:00:00Z", "url": "https://example.com/harbor-desk/issues/8"}
+      ]
+    },
+    {
+      "repository": "sample-org/garden-planner", "name": "Garden Planner", "role": "agent", "agent": "garden-planner",
+      "pushed_at": "2026-12-18T12:00:00Z", "error": null,
+      "issues": [
+        {"number": 15, "title": null, "labels": ["bug"], "created_at": "2026-12-16T09:00:00Z", "url": "https://example.com/garden-planner/issues/15"},
+        {"number": 14, "title": null, "labels": ["bug", "good first issue"], "created_at": "2026-12-15T09:00:00Z", "url": "https://example.com/garden-planner/issues/14"},
+        {"number": 9, "title": "Sample: a much longer title that has to wrap over more than one line on a phone without pushing the labels or the age out of the row", "labels": ["enhancement"], "created_at": "2026-12-01T09:00:00Z", "url": "https://example.com/garden-planner/issues/9"}
+      ]
+    },
+    {
+      "repository": "sample-org/recipe-keeper", "name": "Recipe Keeper", "role": "agent", "agent": "recipe-keeper",
+      "pushed_at": "2026-12-05T08:00:00Z", "error": null, "issues": []
+    },
+    {
+      "repository": "sample-org/trip-scout", "name": "Trip Scout", "role": "agent", "agent": "trip-scout",
+      "pushed_at": null, "error": "GitHub answered 404", "issues": []
+    },
+    {
+      "repository": "sample-org/book-club", "name": "Book Club", "role": "agent", "agent": "book-club",
+      "pushed_at": "2026-09-20T08:00:00Z", "error": null,
+      "issues": [
+        {"number": 3, "title": "Sample: pick a reading list format", "labels": ["documentation"], "created_at": "2026-09-19T09:00:00Z", "url": "https://example.com/book-club/issues/3"}
+      ]
+    }
+  ],
+  "agents": [
+    {
+      "id": "garden-planner", "name": "Garden Planner", "repository": "sample-org/garden-planner", "enabled": true,
+      "max_mode": "repo_write", "web": {"gmail": "write", "google_calendar": "read", "google_drive": "write"},
+      "unattended": {"google_calendar": "read", "google_drive": "read"}, "issues": "write"
+    },
+    {
+      "id": "recipe-keeper", "name": "Recipe Keeper", "repository": "sample-org/recipe-keeper", "enabled": true,
+      "max_mode": "read_only", "web": {"google_drive": "write", "google_sheets": "write"}, "unattended": {}, "issues": "read"
+    },
+    {
+      "id": "trip-scout", "name": "Trip Scout", "repository": "sample-org/trip-scout", "enabled": true,
+      "max_mode": "external_draft", "web": {"gmail": "write", "google_calendar": "read"}, "unattended": {}, "issues": "none"
+    },
+    {
+      "id": "book-club", "name": "Book Club", "repository": "sample-org/book-club", "enabled": false,
+      "max_mode": "read_only", "web": {"google_drive": "read"}, "unattended": {}, "issues": "none"
+    }
+  ],
+  "people": [
+    {
+      "id": "mira", "name": "Mira", "principal": "owner", "max_mode": "external_draft",
+      "scopes": ["ask", "see own tasks", "see every task", "admin"],
+      "access": [
+        {"agent": "garden-planner", "side": null, "side_name": null, "web": {"gmail": "write", "google_calendar": "read", "google_drive": "write"}, "unattended": {"google_drive": "read"}, "issues": "write"},
+        {"agent": "recipe-keeper", "side": "mira", "side_name": "Mira", "web": {"google_drive": "write", "google_sheets": "read"}, "unattended": {}, "issues": "read"},
+        {"agent": "recipe-keeper", "side": "tomas", "side_name": "Tomas", "web": {"google_drive": "read", "google_sheets": "write"}, "unattended": {}, "issues": "read"},
+        {"agent": "trip-scout", "side": null, "side_name": null, "web": {"gmail": "write", "google_calendar": "read"}, "unattended": {}, "issues": "none"},
+        {"agent": "book-club", "side": null, "side_name": null, "web": {"google_drive": "read"}, "unattended": {}, "issues": "none"}
+      ]
+    },
+    {
+      "id": "tomas", "name": "Tomas", "principal": "tomas", "max_mode": "read_only",
+      "scopes": ["ask", "see own tasks"],
+      "access": [
+        {"agent": "recipe-keeper", "side": "tomas", "side_name": "Tomas", "web": {"google_drive": "read", "google_sheets": "read"}, "unattended": {}, "issues": "none"},
+        {"agent": "trip-scout", "side": null, "side_name": null, "web": {"google_calendar": "read"}, "unattended": {}, "issues": "none"}
+      ]
+    },
+    {
+      "id": "ines", "name": "Ines", "principal": "ines", "max_mode": "read_only",
+      "scopes": ["ask"],
+      "access": [
+        {"agent": "garden-planner", "side": null, "side_name": null, "web": {"google_drive": "read"}, "unattended": {}, "issues": "none"}
+      ]
+    }
+  ],
+  "notes": ["Sample data: every person, agent, repository and issue here is invented.", "Gmail write means search, read and drafts, never send."]
+}
