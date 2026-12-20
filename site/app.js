@@ -7,7 +7,7 @@
 (function () {
   const SCHEMA = "office-status/status.v1";
   const SVG_NS = "http://www.w3.org/2000/svg";
-  const RANK = { read: 1, write: 2 };
+  const RANK = { read: 1, append: 2, write: 3 };
   const MODES = { read_only: "Read only", repo_write: "Repo write", external_draft: "External draft" };
   const PERSON_COLOURS = 8; // Later people share one neutral colour instead of reusing a hue.
   const DAY = 86400000;
