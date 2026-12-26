@@ -1,0 +1,362 @@
+{
+ "schema": "office-status/status.v1",
+ "generated_at": "2026-12-26T16:53:00Z",
+ "policy": {
+  "deployed_sha": "73d7ef5d163f058e171380f085cf9cc706fc9991",
+  "deployed_at": "2026-12-20T16:39:18Z",
+  "pending": false
+ },
+ "google_apps": [
+  {
+   "id": "gmail",
+   "name": "Gmail"
+  },
+  {
+   "id": "google_calendar",
+   "name": "Calendar"
+  },
+  {
+   "id": "google_drive",
+   "name": "Drive"
+  },
+  {
+   "id": "google_sheets",
+   "name": "Sheets"
+  },
+  {
+   "id": "google_docs",
+   "name": "Docs"
+  }
+ ],
+ "repos": [
+  {
+   "repository": "ozagents/justice-league",
+   "name": "Justice League",
+   "role": "orchestrator",
+   "agent": null,
+   "pushed_at": "2026-12-25T01:29:59Z",
+   "error": null,
+   "issues": [
+    {
+     "number": 6,
+     "title": "Successor ADR: tell Javid when something of Aydan's needs him",
+     "labels": [
+      "enhancement"
+     ],
+     "created_at": "2026-12-13T03:30:39Z",
+     "url": "https://github.com/ozagents/justice-league/issues/6"
+    },
+    {
+     "number": 5,
+     "title": "Successor ADR: Aydan's read-only cloud access to agents beyond career-advisor",
+     "labels": [
+      "enhancement"
+     ],
+     "created_at": "2026-12-13T03:30:38Z",
+     "url": "https://github.com/ozagents/justice-league/issues/5"
+    },
+    {
+     "number": 1,
+     "title": "Owner step: set up Aydan's mail forwarding and calendar sharing",
+     "labels": [
+      "enhancement"
+     ],
+     "created_at": "2026-12-13T03:30:31Z",
+     "url": "https://github.com/ozagents/justice-league/issues/1"
+    }
+   ]
+  },
+  {
+   "repository": "ozagents/career-advisor",
+   "name": "Career Advisor",
+   "role": "agent",
+   "agent": "career-advisor",
+   "pushed_at": "2026-12-24T14:07:20Z",
+   "error": null,
+   "issues": [
+    {
+     "number": 14,
+     "title": "Settings and guards: close the gaps with CLAUDE.md",
+     "labels": [
+      "enhancement"
+     ],
+     "created_at": "2026-12-24T13:57:57Z",
+     "url": "https://github.com/ozagents/career-advisor/issues/14"
+    },
+    {
+     "number": 13,
+     "title": null,
+     "labels": [
+      "bug"
+     ],
+     "created_at": "2026-12-24T13:57:55Z",
+     "url": "https://github.com/ozagents/career-advisor/issues/13"
+    }
+   ]
+  },
+  {
+   "repository": "ozagents/finance-advisor",
+   "name": "Finance Advisor",
+   "role": "agent",
+   "agent": "finance-advisor",
+   "pushed_at": "2026-12-25T01:30:08Z",
+   "error": null,
+   "issues": []
+  },
+  {
+   "repository": "ozagents/garage-agent",
+   "name": "Garage Agent",
+   "role": "agent",
+   "agent": "garage-agent",
+   "pushed_at": "2026-12-25T02:49:01Z",
+   "error": null,
+   "issues": []
+  },
+  {
+   "repository": "ozagents/health-advisor",
+   "name": "Health Advisor",
+   "role": "agent",
+   "agent": "health-advisor",
+   "pushed_at": "2026-12-20T16:14:25Z",
+   "error": null,
+   "issues": []
+  },
+  {
+   "repository": "ozagents/parenting-coach",
+   "name": "Parenting Coach",
+   "role": "agent",
+   "agent": "parenting-coach",
+   "pushed_at": "2026-12-20T16:14:36Z",
+   "error": null,
+   "issues": []
+  }
+ ],
+ "agents": [
+  {
+   "id": "career-advisor",
+   "name": "Career Advisor",
+   "repository": "ozagents/career-advisor",
+   "enabled": true,
+   "max_mode": "read_only",
+   "web": {
+    "gmail": "write",
+    "google_calendar": "read",
+    "google_drive": "write"
+   },
+   "unattended": {},
+   "issues": "write"
+  },
+  {
+   "id": "finance-advisor",
+   "name": "Finance Advisor",
+   "repository": "ozagents/finance-advisor",
+   "enabled": true,
+   "max_mode": "read_only",
+   "web": {
+    "google_drive": "read",
+    "google_sheets": "read",
+    "google_docs": "read"
+   },
+   "unattended": {},
+   "issues": "write"
+  },
+  {
+   "id": "garage-agent",
+   "name": "Garage Agent",
+   "repository": "ozagents/garage-agent",
+   "enabled": true,
+   "max_mode": "read_only",
+   "web": {
+    "google_drive": "read",
+    "google_sheets": "read",
+    "google_docs": "read"
+   },
+   "unattended": {},
+   "issues": "none"
+  },
+  {
+   "id": "health-advisor",
+   "name": "Health Advisor",
+   "repository": "ozagents/health-advisor",
+   "enabled": true,
+   "max_mode": "read_only",
+   "web": {
+    "google_drive": "read",
+    "google_sheets": "append",
+    "google_docs": "read"
+   },
+   "unattended": {},
+   "issues": "none"
+  },
+  {
+   "id": "parenting-coach",
+   "name": "Parenting Coach",
+   "repository": "ozagents/parenting-coach",
+   "enabled": true,
+   "max_mode": "read_only",
+   "web": {
+    "google_drive": "read",
+    "google_sheets": "append",
+    "google_docs": "read"
+   },
+   "unattended": {},
+   "issues": "none"
+  }
+ ],
+ "people": [
+  {
+   "id": "javid",
+   "name": "Javid",
+   "principal": "owner",
+   "max_mode": "external_draft",
+   "scopes": [
+    "ask",
+    "see own tasks",
+    "see every task",
+    "list agents",
+    "admin",
+    "change records",
+    "propose records"
+   ],
+   "access": [
+    {
+     "agent": "career-advisor",
+     "side": "javid",
+     "side_name": "Javid",
+     "web": {
+      "gmail": "write",
+      "google_calendar": "read",
+      "google_drive": "write"
+     },
+     "unattended": {},
+     "issues": "write"
+    },
+    {
+     "agent": "career-advisor",
+     "side": "aydan",
+     "side_name": "Aydan",
+     "web": {
+      "gmail": "read",
+      "google_calendar": "read",
+      "google_drive": "write"
+     },
+     "unattended": {},
+     "issues": "write"
+    },
+    {
+     "agent": "finance-advisor",
+     "side": "javid",
+     "side_name": "Javid",
+     "web": {
+      "google_drive": "read",
+      "google_sheets": "read",
+      "google_docs": "read"
+     },
+     "unattended": {},
+     "issues": "write"
+    },
+    {
+     "agent": "garage-agent",
+     "side": null,
+     "side_name": null,
+     "web": {
+      "google_drive": "read",
+      "google_sheets": "read",
+      "google_docs": "read"
+     },
+     "unattended": {},
+     "issues": "none"
+    },
+    {
+     "agent": "health-advisor",
+     "side": null,
+     "side_name": null,
+     "web": {
+      "google_drive": "read",
+      "google_sheets": "append",
+      "google_docs": "read"
+     },
+     "unattended": {},
+     "issues": "none"
+    },
+    {
+     "agent": "parenting-coach",
+     "side": null,
+     "side_name": null,
+     "web": {
+      "google_drive": "read",
+      "google_sheets": "append",
+      "google_docs": "read"
+     },
+     "unattended": {},
+     "issues": "none"
+    }
+   ]
+  },
+  {
+   "id": "aydan",
+   "name": "Aydan",
+   "principal": "aydan",
+   "max_mode": "read_only",
+   "scopes": [
+    "ask",
+    "see own tasks",
+    "propose records"
+   ],
+   "access": [
+    {
+     "agent": "career-advisor",
+     "side": "aydan",
+     "side_name": "Aydan",
+     "web": {
+      "google_drive": "read"
+     },
+     "unattended": {},
+     "issues": "none"
+    },
+    {
+     "agent": "finance-advisor",
+     "side": "aydan",
+     "side_name": "Aydan",
+     "web": {
+      "google_drive": "read"
+     },
+     "unattended": {},
+     "issues": "none"
+    },
+    {
+     "agent": "garage-agent",
+     "side": null,
+     "side_name": null,
+     "web": {},
+     "unattended": {},
+     "issues": "none"
+    },
+    {
+     "agent": "health-advisor",
+     "side": null,
+     "side_name": null,
+     "web": {},
+     "unattended": {},
+     "issues": "none"
+    },
+    {
+     "agent": "parenting-coach",
+     "side": null,
+     "side_name": null,
+     "web": {},
+     "unattended": {},
+     "issues": "none"
+    }
+   ]
+  }
+ ],
+ "notes": [
+  "Gmail write means search, read and drafts, never send.",
+  "Drive write means checked writes into a side's folders.",
+  "Sheets append means new rows in chosen trackers, each after a yes on the page.",
+  "Calendar is read at most.",
+  "On another person's side, Gmail and Calendar are read only in web sessions and absent in unattended runs.",
+  "Whether the Google account is connected right now is not shown here."
+ ]
+}
